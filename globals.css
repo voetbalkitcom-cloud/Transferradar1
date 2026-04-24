@@ -1,0 +1,64 @@
+# Transferradar MVP
+
+Werkende Next.js + Supabase basis voor Transferradar.nl.
+
+## Wat zit erin
+
+- Next.js App Router
+- Tailwind design gebaseerd op het prototype
+- Dark/light mode
+- Homepage live feed
+- Clubpagina's
+- Gerucht detailpagina met comments
+- Clubbeheer dashboard
+- Super admin panel
+- Supabase Auth + database schema + RLS policies
+- Seed-data met Eredivisie + Keuken Kampioen Divisie clubs, zonder Jong-teams
+- Geruchten toevoegen
+- Clubbeheerders toewijzen
+- Votes, comments, highlights, sponsors
+- Social sharing voor X, WhatsApp, Facebook, copy-link en native share
+
+## Installatie
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+## Supabase setup
+
+1. Maak een nieuw Supabase project.
+2. Ga naar SQL Editor.
+3. Run `supabase/schema.sql`.
+4. Run `supabase/seed.sql`.
+5. Vul `.env.local` met je Supabase URL en anon key.
+6. Maak een account aan via `/login`.
+7. Zet jezelf super admin:
+
+```sql
+update public.profiles
+set role = 'admin'
+where email = 'jouw-email@example.com';
+```
+
+## Vercel
+
+1. Push naar GitHub.
+2. Importeer repo in Vercel.
+3. Voeg environment variables toe:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SITE_URL`
+4. Deploy.
+
+## Belangrijk
+
+Instagram ondersteunt niet zomaar direct automatisch posten vanaf een website. In deze MVP zit daarom:
+- native share knop
+- copy-link
+- tekst klaarzetten voor Instagram
+- social share naar X, WhatsApp en Facebook
+
+Voor automatisch posten naar Instagram heb je later de Instagram Graph API nodig.
